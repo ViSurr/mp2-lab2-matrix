@@ -96,12 +96,12 @@ public:
   // индексация с контролем
   T& at(size_t ind)
   {
-      if (ind >= sz) throw "Индекс вне диапазона массива";
+      if (ind >= sz) throw out_of_range("Индекс вне диапазона");
       return pMem[ind];
   }
   const T& at(size_t ind) const
   {
-      if (ind >= sz) throw "Индекс вне диапазона массива";
+      if (ind >= sz) throw out_of_range("Индекс вне диапазона");
       return pMem[ind];
   }
 
@@ -148,7 +148,7 @@ public:
   // векторные операции
   TDynamicVector operator+(const TDynamicVector& v)
   {
-      if (v.sz != sz) throw "Размеры не совпадают";
+      if (v.sz != sz) throw exception("Размеры не совпадают");
       TDynamicVector res(*this);
       for (int i = 0; i < sz; i++) {
           res.pMem[i] += v.pMem[i];
@@ -157,7 +157,7 @@ public:
   }
   TDynamicVector operator-(const TDynamicVector& v)
   {
-      if (v.sz != sz) throw "Размеры не совпадают";
+      if (v.sz != sz) throw exception("Размеры не совпадают");
       TDynamicVector res(*this);
       for (int i = 0; i < sz; i++) {
           res.pMem[i] -= v.pMem[i];
@@ -166,7 +166,7 @@ public:
   }
   T operator*(const TDynamicVector& v) //noexcept(noexcept(T()))
   {
-      if (v.sz != sz) throw "Размеры векторов не совпадают";
+      if (v.sz != sz) throw exception("Размеры не совпадают");
       T res = pMem[0] * v.pMem[0];
       for (int i = 1; i < sz; i++) {
           res += pMem[i] * v.pMem[i];
